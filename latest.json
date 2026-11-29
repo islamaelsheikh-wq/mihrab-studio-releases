@@ -1,19 +1,19 @@
 {
   "app": "Mihrab Studio",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "released": "2026-11-29",
-  "notes": "• إصلاح: نسخة الماك ما كانتش بتعرف توصل لصفحة التحديثات والإنترنت (شهادات الأمان)\n• رسالة أوضح لو التحقق من التحديثات فشل",
+  "notes": "• شرح بالعربي لرسالة الماك «Allow» (إذن الوصول لمجلد التنزيلات وغيره) قبل ما تظهر\n• لو الوصول اترفض: خطوات واضحة وزرار يفتح الإعدادات مباشرة\n• ده أول تحديث بيوصلك تلقائي من جوه التطبيق",
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.3/Mihrab-Studio-Windows-Setup.exe",
-      "sha256": "a0dfcc1b5438d9040f584c64978421ba8ed98064dd5155619c091c634da0b68f",
-      "size": 82727576,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.4/Mihrab-Studio-Windows-Setup.exe",
+      "sha256": "5dde18808d33d66e006f433369f3a69e43c85c6e1545f82b7e0b68313cb741e6",
+      "size": 82735027,
       "file": "Mihrab-Studio-Windows-Setup.exe"
     },
     "macos-arm64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.3/Mihrab-Studio-macOS-AppleSilicon.zip",
-      "sha256": "140731b3c1d512fb86fc72382518eca92845e7637867aecf79e3ad669e6f7d0b",
-      "size": 82941564,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.4/Mihrab-Studio-macOS-AppleSilicon.zip",
+      "sha256": "f5daf10340b3ef67fea9a6ff7d45b61b74f353e3422a7c867267efd8b629fcae",
+      "size": 82947568,
       "file": "Mihrab-Studio-macOS-AppleSilicon.zip"
     }
   }
