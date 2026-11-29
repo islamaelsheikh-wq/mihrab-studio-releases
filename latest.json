@@ -1,19 +1,19 @@
 {
   "app": "Mihrab Studio",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "released": "2026-11-29",
-  "notes": "• موجة الصوت في شاشة المراجعة — وعلامة ذهبية عند بداية كل آية\n• اضغط على أي آية أو أي مكان في الموجة يشتغل منه على طول\n• توقيت كل آية بيتحسب لوحده (واتجرّب: ٢٢ من ٢٢ آية في مكانها الصح)\n• اختصارات للمراجعة السريعة: مسافة · ] [ · C · A · N",
+  "notes": "• خريطة التغطية: المصحف كله ملوّن حسب اللي اتأرشف لكل قارئ — وزرار «نسخ الناقص للفريق»\n• كارت «إنجاز الفريق» في الرئيسية: ساعات متأرشفة ومنشورة، واعتمادات الأسبوع، ونسبة المصحف\n• اكتشاف التلاوة المكررة حتى لو الملف اتبعت تاني بجودة مختلفة — والقرار ليك",
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.7/Mihrab-Studio-Windows-Setup.exe",
-      "sha256": "fb1836c95c3fecc3822310da8742ddc0e370dd151381ced0f2ea879b2d6d6382",
-      "size": 83257786,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.8/Mihrab-Studio-Windows-Setup.exe",
+      "sha256": "2cad10ac269709ffb4eab72c6b6696aca6b3af2ba2c7f581928f6e94ae463302",
+      "size": 83255394,
       "file": "Mihrab-Studio-Windows-Setup.exe"
     },
     "macos-arm64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.7/Mihrab-Studio-macOS-AppleSilicon.zip",
-      "sha256": "c859c2b8146e47f10dd967c74b191f6f5930597d03dc8159af1efaf10cea9c5b",
-      "size": 83991756,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.8/Mihrab-Studio-macOS-AppleSilicon.zip",
+      "sha256": "9a815aa179358d17208a388ceb1523b6f1d82fcc6ebac6c07e7ebe9be363616c",
+      "size": 84007029,
       "file": "Mihrab-Studio-macOS-AppleSilicon.zip"
     }
   }
