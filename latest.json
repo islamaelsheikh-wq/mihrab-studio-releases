@@ -1,19 +1,19 @@
 {
   "app": "Mihrab Studio",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "released": "2026-11-29",
-  "notes": "• شرح بالعربي لرسالة الماك «Allow» (إذن الوصول لمجلد التنزيلات وغيره) قبل ما تظهر\n• لو الوصول اترفض: خطوات واضحة وزرار يفتح الإعدادات مباشرة\n• ده أول تحديث بيوصلك تلقائي من جوه التطبيق",
+  "notes": "• ربط حساب Internet Archive بقى سهل: اكتب الإيميل والباسورد بس — والتطبيق يجيب المفاتيح لوحده (الباسورد مش بيتحفظ)\n• معندكش حساب؟ خطوات بسيطة لعمل حساب مجاني\n• رسايل واضحة بالعربي لو الإيميل مش متأكد أو الباسورد غلط",
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.4/Mihrab-Studio-Windows-Setup.exe",
-      "sha256": "5dde18808d33d66e006f433369f3a69e43c85c6e1545f82b7e0b68313cb741e6",
-      "size": 82735027,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.5/Mihrab-Studio-Windows-Setup.exe",
+      "sha256": "f35eba37a44beb38a7ada1ed9079977e7408f32f9af856a18e314f5dddb43cb9",
+      "size": 82738982,
       "file": "Mihrab-Studio-Windows-Setup.exe"
     },
     "macos-arm64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.4/Mihrab-Studio-macOS-AppleSilicon.zip",
-      "sha256": "f5daf10340b3ef67fea9a6ff7d45b61b74f353e3422a7c867267efd8b629fcae",
-      "size": 82947568,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.5/Mihrab-Studio-macOS-AppleSilicon.zip",
+      "sha256": "ba661be0181524ce903deb07a6638be3da318adf09ce418a6d7a29e1e535690f",
+      "size": 82953497,
       "file": "Mihrab-Studio-macOS-AppleSilicon.zip"
     }
   }
