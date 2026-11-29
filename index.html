@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تنزيل روح المحراب ستوديو</title>
+<link rel="icon" href="logo.svg">
+<style>
+  @font-face { font-family: "Cairo"; src: url("Cairo.ttf"); font-display: swap; }
+  :root { --emerald:#2E9179; --deep:#0B2A22; --mid:#0A3B31; --gold:#C9A227; --light:#F2F6F4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Cairo", system-ui, sans-serif; background: var(--light); color: var(--deep); }
+  header { background: linear-gradient(135deg, var(--mid), #1C6B57 60%, var(--emerald)); color:#fff;
+           padding: 56px 24px 64px; text-align:center; }
+  header img { height: 96px; filter: brightness(0) invert(1); }
+  .kicker { letter-spacing: 3px; color: var(--gold); font-size: 12px; font-weight: 700; margin-top: 14px; }
+  h1 { font-size: 34px; margin: 8px 0 6px; }
+  .sub { opacity: .9; max-width: 620px; margin: 0 auto; line-height: 1.8; }
+  .version { display:inline-block; margin-top:16px; border:1px solid var(--gold); color:var(--gold);
+             border-radius: 20px; padding: 3px 14px; font-weight:700; font-size:14px; }
+  main { max-width: 900px; margin: -36px auto 40px; padding: 0 20px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background:#fff; border:1px solid #DFE7E3; border-radius: 18px; padding: 24px; }
+  .card.primary { outline: 3px solid var(--gold); }
+  .card h2 { margin: 0 0 4px; font-size: 22px; }
+  .muted { color:#5A6F66; font-size: 14px; line-height: 1.8; }
+  .btn { display:block; text-align:center; margin-top: 16px; padding: 14px; border-radius: 12px;
+         background: var(--emerald); color:#fff; text-decoration:none; font-weight:800; font-size:17px; }
+  .btn:hover { background:#24735F; }
+  ol { line-height: 2; padding-inline-start: 20px; margin: 10px 0 0; }
+  section.card { margin-top: 16px; }
+  footer { text-align:center; color:#5A6F66; font-size: 13px; padding: 10px 0 40px; }
+  footer a { color: var(--emerald); text-decoration: none; font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="روح المحراب">
+  <div class="kicker">ROOH AL MIHRAB · STUDIO</div>
+  <h1>روح المحراب ستوديو</h1>
+  <p class="sub">من ملفات MP3 إلى أرشيف قرآني منظّم ومنشور — استيراد، تعرّف على السور والآيات، مراجعة، ونشر على Internet Archive.</p>
+  <span class="version">الإصدار 0.3.2 · 2026-11-29</span>
+</header>
+<main>
+  <div class="cards">
+    <div class="card" id="win">
+      <h2>ويندوز</h2>
+      <div class="muted">Windows 10 / 11 · 79 MB</div>
+      <a class="btn" href="https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.2/Mihrab-Studio-Windows-Setup.exe">تنزيل لويندوز</a>
+      <ol class="muted">
+        <li>شغّل الملف اللي نزل (مش محتاج صلاحيات مدير).</li>
+        <li>لو ظهر «Windows protected your PC»: <b>More info</b> ← <b>Run anyway</b>.</li>
+      </ol>
+    </div>
+    <div class="card" id="mac">
+      <h2>ماك</h2>
+      <div class="muted">Apple Silicon (M1 وما بعده) · 79 MB</div>
+      <a class="btn" href="https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.2/Mihrab-Studio-macOS-AppleSilicon.zip">تنزيل لماك</a>
+      <ol class="muted">
+        <li>افتح الملف واسحب «Mihrab Studio» لمجلد <b>Applications</b>.</li>
+        <li>أول مرة بس: كليك يمين على التطبيق ← <b>Open</b> ← <b>Open</b>.</li>
+      </ol>
+    </div>
+  </div>
+  <section class="card">
+    <h2>الجديد في الإصدار 0.3.2</h2>
+    <div class="muted">• تحديث تلقائي من جوه التطبيق — بياناتك بتفضل زي ما هي<br>• صفحة تنزيل للفريق</div>
+  </section>
+  <section class="card">
+    <h2>بعد التثبيت</h2>
+    <div class="muted">
+      أول ما التطبيق يفتح هتشتغل <b>جولة تعريفية</b> بطريقة الاستخدام.<br>
+      <b>التحديثات تلقائية:</b> لما تنزل نسخة جديدة هيظهرلك جوه التطبيق «نسخة جديدة متاحة» — اضغط
+      «تحديث الآن» والتطبيق يحدّث نفسه ويفتح تاني. <b>بياناتك كلها بتفضل زي ما هي</b>، والتطبيق
+      ما بيبعتش أي بيانات عنك عشان يدوّر على التحديث.
+    </div>
+  </section>
+</main>
+<footer>تصميم وتطوير <a href="https://yudeem.com/">Yudeem Studio</a> © 2026 · روح المحراب</footer>
+<script>
+  // highlight the visitor's platform (no tracking, nothing sent anywhere)
+  var p = navigator.userAgent.indexOf("Mac") >= 0 ? "mac" : "win";
+  document.getElementById(p).classList.add("primary");
+</script>
+</body>
+</html>
