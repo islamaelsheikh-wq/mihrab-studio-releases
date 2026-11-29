@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تلاوات روح المحراب</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+  @font-face { font-family: "Cairo"; src: url("../Cairo.ttf"); font-display: swap; }
+  :root { --emerald:#2E9179; --deep:#0B2A22; --mid:#0A3B31; --gold:#C9A227; --light:#F2F6F4; --muted:#5A6F66; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Cairo", system-ui, sans-serif; background:var(--light); color:var(--deep); padding-bottom:96px; }
+  header { background:linear-gradient(135deg,var(--mid),#1C6B57 60%,var(--emerald)); color:#fff; padding:34px 20px 54px; text-align:center; }
+  header img { height:74px; filter:brightness(0) invert(1); }
+  header h1 { margin:8px 0 4px; font-size:30px; }
+  header .sub { opacity:.9; }
+  .stats { margin-top:10px; color:var(--gold); font-weight:700; }
+  main { max-width:1000px; margin:-30px auto 0; padding:0 16px; }
+  .tabs { display:flex; gap:8px; background:#fff; border:1px solid #DFE7E3; border-radius:16px; padding:6px; }
+  .tabs button { flex:1; border:0; background:transparent; padding:12px; border-radius:12px; font:inherit; font-weight:800; color:var(--muted); cursor:pointer; }
+  .tabs button.on { background:var(--deep); color:#fff; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+  .bar input, .bar select { font:inherit; padding:10px 12px; border:1px solid #DFE7E3; border-radius:12px; background:#fff; flex:1; min-width:150px; }
+  .card { background:#fff; border:1px solid #DFE7E3; border-radius:16px; padding:16px 18px; margin-bottom:10px; display:flex; gap:14px; align-items:center; }
+  .card h3 { margin:0 0 2px; font-size:17px; }
+  .card .q { font-family:"Amiri", serif; color:#1C6B57; }
+  .meta { color:var(--muted); font-size:13px; }
+  .chip { display:inline-block; background:#E4F1EC; color:#1C6B57; border-radius:10px; padding:1px 9px; font-size:12px; margin-inline-end:4px; font-weight:700; }
+  .play { flex:none; width:52px; height:52px; border-radius:50%; border:0; background:var(--emerald); color:#fff; font-size:20px; cursor:pointer; }
+  .play:hover { background:#24735F; }
+  .grow { flex:1; min-width:0; }
+  a { color:var(--emerald); font-weight:700; text-decoration:none; }
+  #map { height:540px; border-radius:16px; border:1px solid #DFE7E3; }
+  .empty { text-align:center; color:var(--muted); padding:50px 10px; }
+  #player { position:fixed; inset:auto 0 0 0; background:var(--deep); color:#fff; padding:10px 16px; display:none; gap:12px; align-items:center; z-index:1000; }
+  #player.on { display:flex; }
+  #player .t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
+  #player audio { width:min(520px, 55vw); }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:26px 0; }
+  .hidden { display:none; }
+  .rc { flex-direction:column; align-items:flex-start; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { border:1px solid #DFE7E3; background:#fff; border-radius:10px; padding:7px 12px; font:inherit; cursor:pointer; color:var(--deep); font-weight:700; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../logo.svg" alt="روح المحراب">
+  <h1>تلاوات روح المحراب</h1>
+  <div class="sub">تلاوات صلوات المحاريب — محفوظة على أرشيف الإنترنت</div>
+  <div class="stats" id="stats">…</div>
+</header>
+<main>
+  <div class="tabs">
+    <button data-tab="recs" class="on">التلاوات</button>
+    <button data-tab="reciters">القرّاء</button>
+    <button data-tab="atlas">الأطلس 🗺️</button>
+  </div>
+
+  <section id="recs">
+    <div class="bar">
+      <input id="q" placeholder="ابحث: قارئ، سورة، مسجد…">
+      <select id="f-reciter"><option value="">كل القرّاء</option></select>
+      <select id="f-surah"><option value="">كل السور</option></select>
+      <select id="f-mosque"><option value="">كل المساجد</option></select>
+    </div>
+    <div id="list"></div>
+  </section>
+  <section id="reciters" class="hidden"><div class="bar"></div><div id="rlist"></div></section>
+  <section id="atlas" class="hidden"><div class="bar"></div><div id="map"></div>
+    <div class="meta" style="margin-top:6px">مواقع المساجد من OpenStreetMap — © OpenStreetMap contributors</div></section>
+</main>
+<footer>روح المحراب · التلاوات محفوظة على <a href="https://archive.org">Internet Archive</a> ·
+  صُمّم بواسطة <a href="https://yudeem.com/">Yudeem Studio</a> © 2026</footer>
+<div id="player"><button class="play" id="pp">⏸</button><div class="t" id="ptitle"></div><audio id="audio" controls></audio></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+const CATALOG = "https://archive.org/download/rooh-al-mihrab-catalog/catalog.json";
+const SURAHS = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+let DATA = null, map = null;
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const norm = (s) => (s || "").replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
+const fmt = (sec) => { sec = sec || 0; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`; };
+
+function play(rec) {
+  const a = $("#audio");
+  a.src = rec.audio_url; a.play();
+  $("#ptitle").textContent = rec.title; $("#player").classList.add("on"); $("#pp").textContent = "⏸";
+}
+$("#pp").onclick = () => { const a = $("#audio"); if (a.paused) { a.play(); $("#pp").textContent = "⏸"; } else { a.pause(); $("#pp").textContent = "▶"; } };
+
+function recCard(r) {
+  const c = el("div", "card");
+  const b = el("button", "play", "▶"); b.title = "تشغيل"; b.onclick = () => play(r);
+  const g = el("div", "grow");
+  g.append(el("h3", null, r.title));
+  if (r.quran) g.append(el("div", "q", r.quran));
+  const m = el("div", "meta");
+  const rec = DATA.reciters.find(x => x.id === r.reciter_id), mos = DATA.mosques.find(x => x.id === r.mosque_id);
+  for (const t of [rec && rec.name, mos && mos.name, r.occasion, r.ramadan_night ? `ليلة ${r.ramadan_night} رمضان` : null,
+                   r.hijri_year ? `${r.hijri_year} هـ` : null, r.duration ? fmt(r.duration) : null]) if (t) m.append(el("span", "chip", t));
+  const link = el("a", null, "صفحة الأرشيف ↗"); link.href = r.page_url; link.target = "_blank"; link.rel = "noopener";
+  m.append(link);
+  g.append(m); c.append(b, g); return c;
+}
+
+function renderList() {
+  const q = norm($("#q").value), fr = $("#f-reciter").value, fs = $("#f-surah").value, fm = $("#f-mosque").value;
+  const list = $("#list"); list.innerHTML = "";
+  const rows = DATA.recordings.filter(r => {
+    if (fr && r.reciter_id !== fr) return false;
+    if (fs && !r.surahs.includes(+fs)) return false;
+    if (fm && r.mosque_id !== fm) return false;
+    if (!q) return true;
+    const rec = DATA.reciters.find(x => x.id === r.reciter_id), mos = DATA.mosques.find(x => x.id === r.mosque_id);
+    return norm([r.title, r.quran, rec && rec.name, mos && mos.name, r.occasion, r.surahs.map(s => SURAHS[s-1]).join(" ")].join(" ")).includes(q);
+  });
+  if (!rows.length) list.append(el("div", "empty", "مفيش تلاوات مطابقة."));
+  rows.forEach(r => list.append(recCard(r)));
+}
+
+function renderReciters() {
+  const box = $("#rlist"); box.innerHTML = "";
+  DATA.reciters.sort((a, b) => b.count - a.count).forEach(r => {
+    const c = el("div", "card rc");
+    c.append(el("h3", null, `الشيخ ${r.name}`), el("div", "meta", `${r.count} تلاوة`));
+    const row = el("div", "row");
+    const listen = el("button", "btn", "🎧 تلاواته"); listen.onclick = () => { switchTab("recs"); $("#f-reciter").value = r.id; renderList(); };
+    const pod = el("button", "btn", "🎙️ اشترك (بودكاست)");
+    pod.onclick = async () => { try { await navigator.clipboard.writeText(r.podcast_url); pod.textContent = "✓ اتنسخ رابط البودكاست"; } catch { prompt("رابط البودكاست:", r.podcast_url); } };
+    row.append(listen, pod);
+    if (r.page_url) { const a = el("a", "btn", "نبذة عن الشيخ ↗"); a.href = r.page_url; a.target = "_blank"; a.rel = "noopener"; row.append(a); }
+    c.append(row); box.append(c);
+  });
+  if (!DATA.reciters.length) box.append(el("div", "empty", "لسه مفيش قرّاء منشورين."));
+}
+
+function renderMap() {
+  if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
+  map = L.map("map").setView([30.0444, 31.2357], 6);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  const pts = [];
+  DATA.mosques.filter(m => m.lat != null && m.lon != null).forEach(m => {
+    const recs = DATA.recordings.filter(r => r.mosque_id === m.id);
+    const div = el("div"); div.append(el("b", null, m.name), el("div", "meta", `${recs.length} تلاوة`));
+    recs.slice(0, 8).forEach(r => { const b = el("button", "btn", "▶ " + (r.quran || r.title)); b.style.display = "block"; b.style.margin = "4px 0"; b.onclick = () => play(r); div.append(b); });
+    L.marker([m.lat, m.lon]).addTo(map).bindPopup(div);
+    pts.push([m.lat, m.lon]);
+  });
+  if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 14 });
+  setTimeout(() => map.invalidateSize(), 50);
+}
+
+function switchTab(t) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  ["recs", "reciters", "atlas"].forEach(id => $("#" + id).classList.toggle("hidden", id !== t));
+  if (t === "atlas") renderMap();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+["#q", "#f-reciter", "#f-surah", "#f-mosque"].forEach(s => $(s).addEventListener("input", renderList));
+
+const _c = new URLSearchParams(location.search).get("catalog");
+const SRC = (_c && !_c.includes("://") && !_c.startsWith("//")) ? _c : CATALOG + "?t=" + Date.now();
+fetch(SRC).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  DATA = d;
+  $("#stats").textContent = `${d.count} تلاوة · ${d.hours} ساعة · ${d.reciters.length} قارئ · ${d.mosques.length} مسجد`;
+  d.reciters.forEach(r => $("#f-reciter").append(new Option(r.name, r.id)));
+  [...new Set(d.recordings.flatMap(r => r.surahs))].sort((a, b) => a - b).forEach(s => $("#f-surah").append(new Option(`${s}. ${SURAHS[s-1]}`, s)));
+  d.mosques.forEach(m => $("#f-mosque").append(new Option(m.name, m.id)));
+  renderList(); renderReciters();
+  const want = new URLSearchParams(location.search).get("r");
+  if (want) { const r = d.recordings.find(x => x.id === want); if (r) { $("#q").value = ""; renderList(); play(r); } }
+}).catch(() => {
+  $("#stats").textContent = "";
+  $("#list").append(el("div", "empty", "لسه مفيش تلاوات منشورة — قريبًا إن شاء الله 🌿"));
+});
+</script>
+</body>
+</html>

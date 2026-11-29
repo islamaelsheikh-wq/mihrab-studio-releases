@@ -1,19 +1,19 @@
 {
   "app": "Mihrab Studio",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "released": "2026-11-29",
-  "notes": "• خريطة التغطية: المصحف كله ملوّن حسب اللي اتأرشف لكل قارئ — وزرار «نسخ الناقص للفريق»\n• كارت «إنجاز الفريق» في الرئيسية: ساعات متأرشفة ومنشورة، واعتمادات الأسبوع، ونسبة المصحف\n• اكتشاف التلاوة المكررة حتى لو الملف اتبعت تاني بجودة مختلفة — والقرار ليك",
+  "notes": "• كارت مشاركة لكل تلاوة بهوية روح المحراب + كود QR — حفظ أو نسخ للواتساب بضغطة\n• موقع استماع عام للتلاوات المنشورة: بحث بالقارئ والسورة والمسجد، وتشغيل مباشر من الأرشيف\n• أطلس المحراب: خريطة المساجد وتلاواتها\n• بودكاست لكل قارئ — الناس تشترك من أي تطبيق بودكاست\n• موقع الاستماع بيتحدّث لوحده بعد كل رفع",
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.8/Mihrab-Studio-Windows-Setup.exe",
-      "sha256": "2cad10ac269709ffb4eab72c6b6696aca6b3af2ba2c7f581928f6e94ae463302",
-      "size": 83255394,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.9/Mihrab-Studio-Windows-Setup.exe",
+      "sha256": "589845e25fbf7636daf3c4bdaa17d9a1872b8b9a0bac89ee87501e227b608c2e",
+      "size": 83375478,
       "file": "Mihrab-Studio-Windows-Setup.exe"
     },
     "macos-arm64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.8/Mihrab-Studio-macOS-AppleSilicon.zip",
-      "sha256": "9a815aa179358d17208a388ceb1523b6f1d82fcc6ebac6c07e7ebe9be363616c",
-      "size": 84007029,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.9/Mihrab-Studio-macOS-AppleSilicon.zip",
+      "sha256": "1a947f65ad39470656b16b2e062b29b3d8abe8990381716b189c463aaa4994cf",
+      "size": 84118464,
       "file": "Mihrab-Studio-macOS-AppleSilicon.zip"
     }
   }
