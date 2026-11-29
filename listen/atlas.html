@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>أطلس المحراب — مساجد وتلاوات</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<style>
+  @font-face { font-family:"Cairo"; src:url("../Cairo.ttf"); font-display:swap; }
+  :root { --gold:#C9A227; --gold2:#F3D77A; --deep:#061f19; --em:#2E9179; --ink:#EAF3EF; --muted:#9DBBB0; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--deep); color:var(--ink); font-family:"Cairo",system-ui,sans-serif; overflow:hidden; }
+  #map { position:absolute; inset:0; }
+  .glass { background:rgba(6,31,25,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+           border:1px solid rgba(201,162,39,.35); border-radius:18px; }
+  #top { position:absolute; top:14px; inset-inline:14px; display:flex; gap:10px; align-items:center; padding:10px 14px; z-index:5; }
+  #top img { height:38px; filter:brightness(0) invert(1); }
+  #top .ttl { font-weight:800; font-size:18px; line-height:1.1; }
+  #top .ttl small { display:block; color:var(--gold); font-size:11px; letter-spacing:2px; font-weight:700; }
+  #search { flex:1; min-width:120px; font:inherit; padding:9px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.15);
+            background:rgba(255,255,255,.07); color:var(--ink); }
+  #search::placeholder { color:var(--muted); }
+  .btn { font:inherit; font-weight:800; border:1px solid rgba(201,162,39,.6); color:var(--gold2); background:rgba(201,162,39,.12);
+         padding:9px 14px; border-radius:12px; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:rgba(201,162,39,.22); }
+  .btn.solid { background:var(--gold); color:#0B2A22; border-color:var(--gold); }
+  #stats { position:absolute; top:84px; inset-inline-start:14px; padding:6px 12px; font-size:13px; color:var(--gold2); z-index:5; }
+  #panel { position:absolute; top:84px; inset-inline-end:14px; width:min(380px, calc(100% - 28px)); max-height:calc(100% - 190px);
+           overflow:auto; padding:18px; z-index:6; display:none; }
+  #panel.on { display:block; }
+  #panel h2 { margin:0 0 2px; font-size:22px; color:#fff; }
+  #panel .where { color:var(--muted); font-size:13px; margin-bottom:12px; }
+  .rec { display:flex; gap:10px; align-items:center; padding:10px; border-radius:12px; background:rgba(255,255,255,.05); margin-bottom:8px; }
+  .rec .p { flex:none; width:42px; height:42px; border-radius:50%; border:0; background:var(--em); color:#fff; font-size:16px; cursor:pointer;
+            box-shadow:0 0 14px rgba(46,145,121,.7); }
+  .rec .t { font-weight:700; font-size:14px; } .rec .m { color:var(--muted); font-size:12px; }
+  .x { float:left; background:none; border:0; color:var(--muted); font-size:22px; cursor:pointer; }
+  #player { position:absolute; bottom:14px; inset-inline:14px; padding:10px 14px; display:none; gap:12px; align-items:center; z-index:7; }
+  #player.on { display:flex; } #player .t { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
+  #player audio { width:min(460px, 50vw); }
+  #hint { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); padding:8px 16px; font-size:13px; color:var(--gold2); z-index:5; }
+  #reg { position:absolute; inset:0; display:none; align-items:center; justify-content:center; z-index:9; background:rgba(0,0,0,.35); }
+  #reg.on { display:flex; } #reg .box { width:min(440px, 92vw); padding:20px; }
+  #reg input, #reg textarea { width:100%; font:inherit; margin:6px 0 10px; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+                               background:rgba(255,255,255,.07); color:var(--ink); }
+  #reg label { font-size:13px; color:var(--muted); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .maplibregl-ctrl-attrib { background:rgba(6,31,25,.6) !important; color:var(--muted) !important; }
+  .maplibregl-ctrl-attrib a { color:var(--muted) !important; }
+  .maplibregl-ctrl-group { background:rgba(6,31,25,.75) !important; }
+  .maplibregl-ctrl-group button span { filter:invert(1); }
+  @media (max-width:640px) { #top .ttl small { display:none; } #stats { top:78px; } #panel { top:auto; bottom:84px; max-height:52%; } }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="top" class="glass">
+  <img src="../logo.svg" alt="">
+  <div class="ttl">أطلس المحراب<small>ROOH AL MIHRAB · ATLAS</small></div>
+  <input id="search" list="mosque-list" placeholder="ابحث عن مسجدك…">
+  <datalist id="mosque-list"></datalist>
+  <button class="btn solid" id="btn-reg">＋ سجّل مسجدك</button>
+  <a class="btn" href="index.html">🎧 التلاوات</a>
+</div>
+<div id="stats" class="glass">…</div>
+<div id="panel" class="glass"></div>
+<div id="hint" class="glass">كل نقطة منوّرة مسجد ليه تلاوات في الأرشيف — قرّب ودوس عليها ✨</div>
+<div id="player" class="glass"><button class="btn" id="pp">⏸</button><div class="t" id="ptitle"></div><audio id="audio" controls></audio></div>
+<div id="reg"><div class="box glass">
+  <button class="x" id="reg-x">×</button>
+  <h2 style="margin:0 0 6px">سجّل مسجدك 🕌</h2>
+  <div id="reg-step" style="color:var(--muted);font-size:14px;margin-bottom:10px">دوس على مكان المسجد على الخريطة (قرّب للشارع لو تقدر).</div>
+  <div id="reg-form" style="display:none">
+    <label>اسم المسجد *</label><input id="r-name" placeholder="مثال: مسجد النور">
+    <label>المدينة / الحي</label><input id="r-city" placeholder="مثال: المعادي، القاهرة">
+    <label>اسمك أو رقمك (اختياري — عشان نتواصل معاك)</label><input id="r-who">
+    <label>أي معلومة تانية (الإمام، تلاوات متاحة…)</label><textarea id="r-note" rows="2"></textarea>
+    <div class="row"><button class="btn solid" id="r-wa">ابعته على واتساب</button><button class="btn" id="r-copy">نسخ</button></div>
+    <div id="r-msg" style="color:var(--gold2);font-size:13px;margin-top:8px"></div>
+  </div>
+</div></div>
+
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script>
+const CATALOG = "https://archive.org/download/rooh-al-mihrab-catalog/catalog.json";
+const $ = (s) => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const NAME = ["coalesce", ["get", "name:ar"], ["get", "name"]];
+let DATA = { recordings: [], mosques: [], reciters: [] };
+
+maplibregl.setRTLTextPlugin("vendor/rtl/mapbox-gl-rtl-text.js", true);
+
+const style = {
+  version: 8,
+  projection: { type: "globe" },
+  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  sky: { "sky-color": "#04140f", "horizon-color": "#0d4a3b", "fog-color": "#061f19",
+         "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 0.7, 8, 0] },
+  sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+  layers: [
+    { id: "bg", type: "background", paint: { "background-color": "#0a2e25" } },
+    { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": "#031410" } },
+    { id: "park", type: "fill", source: "omt", "source-layer": "park", minzoom: 10,
+      paint: { "fill-color": "#0e3b30", "fill-opacity": 0.6 } },
+    { id: "roads", type: "line", source: "omt", "source-layer": "transportation", minzoom: 11,
+      paint: { "line-color": "#2E9179", "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 0.04, 16, 0.16],
+               "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.4, 17, 3] } },
+    { id: "gov", type: "line", source: "omt", "source-layer": "boundary", filter: ["==", ["get", "admin_level"], 4],
+      paint: { "line-color": "#C9A227", "line-opacity": 0.28, "line-width": 0.8, "line-dasharray": [3, 2] } },
+    { id: "countries", type: "line", source: "omt", "source-layer": "boundary",
+      filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]],
+      paint: { "line-color": "#C9A227", "line-opacity": 0.6, "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 8, 1.6] } },
+    { id: "buildings", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 14,
+      paint: { "fill-extrusion-color": ["interpolate", ["linear"], ["get", "render_height"], 0, "#0f3f33", 40, "#1C6B57"],
+               "fill-extrusion-height": ["get", "render_height"], "fill-extrusion-base": ["get", "render_min_height"],
+               "fill-extrusion-opacity": 0.85 } },
+    { id: "osm-mosques", type: "circle", source: "omt", "source-layer": "poi", minzoom: 13,
+      filter: ["all", ["==", ["get", "class"], "place_of_worship"],
+               ["any", ["in", "مسجد", ["coalesce", ["get", "name:ar"], ["get", "name"], ""]],
+                       ["in", "جامع", ["coalesce", ["get", "name:ar"], ["get", "name"], ""]]]],
+      paint: { "circle-radius": 3, "circle-color": "#8ECBB8", "circle-opacity": 0.35, "circle-blur": 0.4 } },
+    { id: "places-small", type: "symbol", source: "omt", "source-layer": "place", minzoom: 9,
+      filter: ["in", ["get", "class"], ["literal", ["town", "village", "suburb", "neighbourhood", "quarter"]]],
+      layout: { "text-field": NAME, "text-font": ["Noto Sans Regular"], "text-size": 12 },
+      paint: { "text-color": "#9DBBB0", "text-halo-color": "#061f19", "text-halo-width": 1.4 } },
+    { id: "cities", type: "symbol", source: "omt", "source-layer": "place", minzoom: 4,
+      filter: ["==", ["get", "class"], "city"],
+      layout: { "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 4, 11, 10, 16] },
+      paint: { "text-color": "#EAF3EF", "text-halo-color": "#061f19", "text-halo-width": 1.6 } },
+    { id: "states", type: "symbol", source: "omt", "source-layer": "place", minzoom: 5, maxzoom: 9,
+      filter: ["==", ["get", "class"], "state"],
+      layout: { "text-field": NAME, "text-font": ["Noto Sans Regular"], "text-size": 12, "text-letter-spacing": 0.05 },
+      paint: { "text-color": "#C9A227", "text-opacity": 0.75, "text-halo-color": "#061f19", "text-halo-width": 1.2 } },
+    { id: "countries-l", type: "symbol", source: "omt", "source-layer": "place", maxzoom: 7,
+      filter: ["==", ["get", "class"], "country"],
+      layout: { "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 1, 11, 6, 18] },
+      paint: { "text-color": "#F3D77A", "text-halo-color": "#061f19", "text-halo-width": 1.8 } },
+  ],
+};
+
+const map = new maplibregl.Map({ container: "map", style, center: [31.2, 27.5], zoom: 1.6, pitch: 0,
+                                  attributionControl: { compact: true }, maxPitch: 75 });
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
+
+let spinning = true;
+function spin() { if (!spinning) return; const c = map.getCenter(); c.lng -= 0.6; map.easeTo({ center: c, duration: 1000, easing: t => t }); }
+map.on("moveend", () => { if (spinning) spin(); });
+["mousedown", "touchstart", "wheel"].forEach(ev => map.getCanvasContainer().addEventListener(ev, () => {
+  spinning = false; setTimeout(() => { const h = document.getElementById("hint"); if (h) h.style.display = "none"; }, 4000);
+}, { passive: true }));
+
+function mosqueFeatures() {
+  return { type: "FeatureCollection", features: DATA.mosques.filter(m => m.lat != null && m.lon != null).map(m => {
+    const n = DATA.recordings.filter(r => r.mosque_id === m.id).length;
+    return { type: "Feature", geometry: { type: "Point", coordinates: [m.lon, m.lat] },
+             properties: { id: m.id, name: m.name, n } };
+  }) };
+}
+
+function beams() {               // small circles → extruded columns of light
+  const feats = [];
+  for (const f of mosqueFeatures().features) {
+    const [lon, lat] = f.geometry.coordinates, ring = [], r = 9;   // metres
+    for (let i = 0; i <= 24; i++) {
+      const a = (i / 24) * 2 * Math.PI;
+      ring.push([lon + (r * Math.cos(a)) / (111320 * Math.cos(lat * Math.PI / 180)), lat + (r * Math.sin(a)) / 110540]);
+    }
+    feats.push({ type: "Feature", geometry: { type: "Polygon", coordinates: [ring] }, properties: f.properties });
+  }
+  return { type: "FeatureCollection", features: feats };
+}
+
+function addMosqueLayers() {
+  map.addSource("ours", { type: "geojson", data: mosqueFeatures() });
+  map.addSource("beams", { type: "geojson", data: beams() });
+  map.addLayer({ id: "beam", type: "fill-extrusion", source: "beams", minzoom: 12,
+    paint: { "fill-extrusion-color": "#F3D77A", "fill-extrusion-height": 260, "fill-extrusion-base": 0,
+             "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 12, 0, 13.5, 0.35] } });
+  map.addLayer({ id: "glow-far", type: "circle", source: "ours",
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 6, 8, 22, 16, 46], "circle-color": "#C9A227",
+             "circle-opacity": 0.16, "circle-blur": 1 } });
+  map.addLayer({ id: "glow", type: "circle", source: "ours",
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3, 8, 10, 16, 22], "circle-color": "#F3D77A",
+             "circle-opacity": 0.45, "circle-blur": 0.8 } });
+  map.addLayer({ id: "core", type: "circle", source: "ours",
+    paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.6, 8, 3.5, 16, 7], "circle-color": "#FFF6D6",
+             "circle-stroke-color": "#C9A227", "circle-stroke-width": 1 } });
+  map.addLayer({ id: "ours-label", type: "symbol", source: "ours", minzoom: 9,
+    layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 14, "text-offset": [0, 1.6] },
+    paint: { "text-color": "#F3D77A", "text-halo-color": "#061f19", "text-halo-width": 2 } });
+  const pulse = (t) => {                                   // gentle breathing light
+    const k = (Math.sin(t / 650) + 1) / 2;
+    if (map.getLayer("glow-far")) map.setPaintProperty("glow-far", "circle-opacity", 0.08 + 0.16 * k);
+    if (map.getLayer("glow")) map.setPaintProperty("glow", "circle-opacity", 0.3 + 0.35 * k);
+    if (map.getLayer("beam") && map.getZoom() >= 13.5) map.setPaintProperty("beam", "fill-extrusion-opacity", 0.22 + 0.2 * k);
+    requestAnimationFrame(pulse);
+  };
+  requestAnimationFrame(pulse);
+  ["core", "glow"].forEach(id => {
+    map.on("click", id, (e) => openMosque(e.features[0].properties.id));
+    map.on("mouseenter", id, () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", id, () => map.getCanvas().style.cursor = "");
+  });
+}
+
+function play(r) { const a = $("#audio"); a.src = r.audio_url; a.play(); $("#ptitle").textContent = r.title; $("#player").classList.add("on"); $("#pp").textContent = "⏸"; }
+$("#pp").onclick = () => { const a = $("#audio"); if (a.paused) { a.play(); $("#pp").textContent = "⏸"; } else { a.pause(); $("#pp").textContent = "▶"; } };
+
+function openMosque(id, fly = true) {
+  const m = DATA.mosques.find(x => x.id === id); if (!m) return;
+  spinning = false; $("#hint").style.display = "none";
+  if (fly && m.lat != null) map.flyTo({ center: [m.lon, m.lat], zoom: 16.2, pitch: 62, bearing: -20, speed: 0.9, curve: 1.6, essential: true });
+  const p = $("#panel"); p.innerHTML = "";
+  const x = el("button", "x", "×"); x.onclick = () => p.classList.remove("on");
+  p.append(x, el("h2", null, m.name), el("div", "where", [m.city, m.country].filter(Boolean).join("، ")));
+  const recs = DATA.recordings.filter(r => r.mosque_id === id);
+  p.append(el("div", "where", `${recs.length} تلاوة من محراب المسجد`));
+  recs.forEach(r => {
+    const row = el("div", "rec"); const b = el("button", "p", "▶"); b.onclick = () => play(r);
+    const t = el("div"); t.append(el("div", "t", r.quran || r.title));
+    const rc = DATA.reciters.find(z => z.id === r.reciter_id);
+    t.append(el("div", "m", [rc && "الشيخ " + rc.name, r.occasion, r.ramadan_night ? `ليلة ${r.ramadan_night}` : null, r.hijri_year ? r.hijri_year + " هـ" : null].filter(Boolean).join(" · ")));
+    row.append(b, t); p.append(row);
+  });
+  const share = el("button", "btn", "🔗 شارك المسجد");
+  share.onclick = async () => { const u = location.origin + location.pathname + "?m=" + id;
+    try { await navigator.clipboard.writeText(u); share.textContent = "✓ اتنسخ الرابط"; } catch { prompt("الرابط:", u); } };
+  p.append(share); p.classList.add("on");
+  history.replaceState(null, "", "?m=" + id + (location.search.includes("catalog=") ? "&" + location.search.split("?")[1].split("&").filter(s => s.startsWith("catalog=")).join("&") : ""));
+}
+
+$("#search").addEventListener("change", (e) => {
+  const m = DATA.mosques.find(x => x.name === e.target.value); if (m) openMosque(m.id);
+});
+
+/* ---- register a mosque (no server: message to the team) ---- */
+let regMode = false, regPoint = null, regMarker = null;
+$("#btn-reg").onclick = () => { regMode = true; regPoint = null; $("#reg").classList.add("on"); $("#reg-form").style.display = "none";
+  $("#reg-step").textContent = "قفل النافذة دي، ودوس على مكان المسجد على الخريطة (قرّب للشارع لو تقدر)."; };
+$("#reg-x").onclick = () => { $("#reg").classList.remove("on"); };
+map.on("click", (e) => {
+  if (!regMode) return;
+  if (map.queryRenderedFeatures(e.point, { layers: ["core", "glow"] }).length) return;
+  regPoint = e.lngLat;
+  if (regMarker) regMarker.remove();
+  regMarker = new maplibregl.Marker({ color: "#C9A227" }).setLngLat(regPoint).addTo(map);
+  $("#reg").classList.add("on"); $("#reg-form").style.display = "block";
+  $("#reg-step").textContent = `📍 الموقع: ${regPoint.lat.toFixed(6)}, ${regPoint.lng.toFixed(6)} — كمّل البيانات:`;
+});
+function regText() {
+  const p = regPoint;
+  return ["🕌 تسجيل مسجد في أطلس روح المحراب", `الاسم: ${$("#r-name").value.trim()}`, `المدينة/الحي: ${$("#r-city").value.trim()}`,
+          `الموقع: https://www.google.com/maps?q=${p.lat.toFixed(6)},${p.lng.toFixed(6)}`,
+          $("#r-who").value.trim() ? `للتواصل: ${$("#r-who").value.trim()}` : "", $("#r-note").value.trim() ? `ملاحظات: ${$("#r-note").value.trim()}` : ""]
+          .filter(Boolean).join("\n");
+}
+function regOk() { if (!regPoint || !$("#r-name").value.trim()) { $("#r-msg").textContent = "اكتب اسم المسجد وحدّد مكانه على الخريطة."; return false; } return true; }
+$("#r-wa").onclick = () => { if (regOk()) { window.open("https://wa.me/?text=" + encodeURIComponent(regText()), "_blank", "noopener"); regMode = false; } };
+$("#r-copy").onclick = async () => { if (!regOk()) return; try { await navigator.clipboard.writeText(regText()); $("#r-msg").textContent = "✓ اتنسخ — ابعته لفريق روح المحراب."; } catch { prompt("انسخ:", regText()); } regMode = false; };
+
+/* ---- data ---- */
+const q = new URLSearchParams(location.search), _c = q.get("catalog");
+const SRC = (_c && !_c.includes("://") && !_c.startsWith("//")) ? _c : CATALOG + "?t=" + Date.now();
+map.on("load", () => {
+  fetch(SRC).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null).then(d => {
+    if (d) DATA = d;
+    const withPts = DATA.mosques.filter(m => m.lat != null).length;
+    $("#stats").textContent = withPts ? `${withPts} مسجد منوّر · ${DATA.count || DATA.recordings.length} تلاوة` : "أول المساجد هتنوّر هنا قريب إن شاء الله ✨";
+    DATA.mosques.forEach(m => { const o = document.createElement("option"); o.value = m.name; $("#mosque-list").append(o); });
+    addMosqueLayers();
+    const want = q.get("m");
+    if (want) setTimeout(() => openMosque(want), 900); else spin();
+  });
+});
+</script>
+</body>
+</html>

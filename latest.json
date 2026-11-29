@@ -1,19 +1,19 @@
 {
   "app": "Mihrab Studio",
-  "version": "0.3.9",
+  "version": "0.4.0",
   "released": "2026-11-29",
-  "notes": "• كارت مشاركة لكل تلاوة بهوية روح المحراب + كود QR — حفظ أو نسخ للواتساب بضغطة\n• موقع استماع عام للتلاوات المنشورة: بحث بالقارئ والسورة والمسجد، وتشغيل مباشر من الأرشيف\n• أطلس المحراب: خريطة المساجد وتلاواتها\n• بودكاست لكل قارئ — الناس تشترك من أي تطبيق بودكاست\n• موقع الاستماع بيتحدّث لوحده بعد كل رفع",
+  "notes": "• أطلس المحراب ثلاثي الأبعاد: كرة أرضية ليلية بتصميمنا، وأسماء الأماكن بالعربي، ومباني 3D\n• كل مسجد ليه تلاوات = نقطة نور ذهبي بتنبض وعمود نور طالع منه — دوس عليه واسمع تلاواته\n• «سجّل مسجدك»: أي حد يحدد مسجده على الخريطة ويبعت بياناته للفريق على واتساب\n• في التطبيق: «لصق رسالة التسجيل» بتملا بيانات المسجد وموقعه لوحدها\n• رابط مباشر لكل مسجد للمشاركة",
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.9/Mihrab-Studio-Windows-Setup.exe",
-      "sha256": "589845e25fbf7636daf3c4bdaa17d9a1872b8b9a0bac89ee87501e227b608c2e",
-      "size": 83375478,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.4.0/Mihrab-Studio-Windows-Setup.exe",
+      "sha256": "507939a9f3960be23da70c0bf0c718e94acd4cb8041c155e2da2f7f97c3970c8",
+      "size": 83383977,
       "file": "Mihrab-Studio-Windows-Setup.exe"
     },
     "macos-arm64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.9/Mihrab-Studio-macOS-AppleSilicon.zip",
-      "sha256": "1a947f65ad39470656b16b2e062b29b3d8abe8990381716b189c463aaa4994cf",
-      "size": 84118464,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.4.0/Mihrab-Studio-macOS-AppleSilicon.zip",
+      "sha256": "c6ce2dd05a6acf75a7d9e387308392949695469d9eb567b2e0f64c7966c3dfc1",
+      "size": 84120864,
       "file": "Mihrab-Studio-macOS-AppleSilicon.zip"
     }
   }

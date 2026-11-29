@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تلاوات روح المحراب</title>
 <link rel="icon" href="../logo.svg">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
   @font-face { font-family: "Cairo"; src: url("../Cairo.ttf"); font-display: swap; }
   :root { --emerald:#2E9179; --deep:#0B2A22; --mid:#0A3B31; --gold:#C9A227; --light:#F2F6F4; --muted:#5A6F66; }
@@ -68,14 +67,12 @@
     <div id="list"></div>
   </section>
   <section id="reciters" class="hidden"><div class="bar"></div><div id="rlist"></div></section>
-  <section id="atlas" class="hidden"><div class="bar"></div><div id="map"></div>
-    <div class="meta" style="margin-top:6px">مواقع المساجد من OpenStreetMap — © OpenStreetMap contributors</div></section>
+  <section id="atlas" class="hidden"></section>
 </main>
 <footer>روح المحراب · التلاوات محفوظة على <a href="https://archive.org">Internet Archive</a> ·
   صُمّم بواسطة <a href="https://yudeem.com/">Yudeem Studio</a> © 2026</footer>
 <div id="player"><button class="play" id="pp">⏸</button><div class="t" id="ptitle"></div><audio id="audio" controls></audio></div>
 
-<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const CATALOG = "https://archive.org/download/rooh-al-mihrab-catalog/catalog.json";
 const SURAHS = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
@@ -139,27 +136,10 @@ function renderReciters() {
   if (!DATA.reciters.length) box.append(el("div", "empty", "لسه مفيش قرّاء منشورين."));
 }
 
-function renderMap() {
-  if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
-  map = L.map("map").setView([30.0444, 31.2357], 6);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-  const pts = [];
-  DATA.mosques.filter(m => m.lat != null && m.lon != null).forEach(m => {
-    const recs = DATA.recordings.filter(r => r.mosque_id === m.id);
-    const div = el("div"); div.append(el("b", null, m.name), el("div", "meta", `${recs.length} تلاوة`));
-    recs.slice(0, 8).forEach(r => { const b = el("button", "btn", "▶ " + (r.quran || r.title)); b.style.display = "block"; b.style.margin = "4px 0"; b.onclick = () => play(r); div.append(b); });
-    L.marker([m.lat, m.lon]).addTo(map).bindPopup(div);
-    pts.push([m.lat, m.lon]);
-  });
-  if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 14 });
-  setTimeout(() => map.invalidateSize(), 50);
-}
-
 function switchTab(t) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   ["recs", "reciters", "atlas"].forEach(id => $("#" + id).classList.toggle("hidden", id !== t));
-  if (t === "atlas") renderMap();
+  if (t === "atlas") { location.href = "atlas.html" + (location.search || ""); return; }
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 ["#q", "#f-reciter", "#f-surah", "#f-mosque"].forEach(s => $(s).addEventListener("input", renderList));
