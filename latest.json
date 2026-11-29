@@ -1,19 +1,19 @@
 {
   "app": "Mihrab Studio",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "released": "2026-11-29",
-  "notes": "• اقتراحات ذكية: التطبيق بيقرا اسم الملف وبياناته ويقترح القارئ والمسجد والمناسبة والسنة الهجرية\n• ملفات الواتساب: يطلّع تاريخ التسجيل التقريبي وليلة رمضان\n• تنبيه لو اسم الملف بيقول سورة والتعرف لقى سورة تانية\n• «قبول الكل» بضغطة — ومفيش حاجة بتتغيّر من غير موافقتك",
+  "notes": "• موجة الصوت في شاشة المراجعة — وعلامة ذهبية عند بداية كل آية\n• اضغط على أي آية أو أي مكان في الموجة يشتغل منه على طول\n• توقيت كل آية بيتحسب لوحده (واتجرّب: ٢٢ من ٢٢ آية في مكانها الصح)\n• اختصارات للمراجعة السريعة: مسافة · ] [ · C · A · N",
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.6/Mihrab-Studio-Windows-Setup.exe",
-      "sha256": "854043f092dca0dd19ea555c328155a31d906ace6f6591702123e4b8b9d87098",
-      "size": 82761579,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.7/Mihrab-Studio-Windows-Setup.exe",
+      "sha256": "fb1836c95c3fecc3822310da8742ddc0e370dd151381ced0f2ea879b2d6d6382",
+      "size": 83257786,
       "file": "Mihrab-Studio-Windows-Setup.exe"
     },
     "macos-arm64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.6/Mihrab-Studio-macOS-AppleSilicon.zip",
-      "sha256": "03da4e8fb0d14c4ca545b12c947e5d5eebe493a8d161efb7ecbd782260f9d005",
-      "size": 82972203,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.3.7/Mihrab-Studio-macOS-AppleSilicon.zip",
+      "sha256": "c859c2b8146e47f10dd967c74b191f6f5930597d03dc8159af1efaf10cea9c5b",
+      "size": 83991756,
       "file": "Mihrab-Studio-macOS-AppleSilicon.zip"
     }
   }
