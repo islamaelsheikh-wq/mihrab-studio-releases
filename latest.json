@@ -1,19 +1,19 @@
 {
   "app": "Mihrab Studio",
-  "version": "0.4.0",
-  "released": "2026-11-29",
-  "notes": "• أطلس المحراب ثلاثي الأبعاد: كرة أرضية ليلية بتصميمنا، وأسماء الأماكن بالعربي، ومباني 3D\n• كل مسجد ليه تلاوات = نقطة نور ذهبي بتنبض وعمود نور طالع منه — دوس عليه واسمع تلاواته\n• «سجّل مسجدك»: أي حد يحدد مسجده على الخريطة ويبعت بياناته للفريق على واتساب\n• في التطبيق: «لصق رسالة التسجيل» بتملا بيانات المسجد وموقعه لوحدها\n• رابط مباشر لكل مسجد للمشاركة",
+  "version": "0.4.1",
+  "released": "2026-12-02",
+  "notes": "• جدول السور والآيات في شاشة المراجعة بقى بيتعدّل مباشرة: غيّر السورة أو «من آية / إلى آية»، أو ضيف مقطع، أو احذف مقطع، وبعدين «حفظ تعديلات الآيات»\n• لو التعرف الآلي فاته آية بين مقطعين من نفس السورة (زي يس 71–78 و 80–83) يظهر تنبيه «ناقص الآية 79» وزرار «ضمّهم» يخليهم مقطع واحد 71–83\n• زرار «اسمع المكان» بيشغّل التلاوة عند مكان الآية الناقصة عشان تتأكد بودنك\n• «✏️ تعديل الاسم»: تقدر تكتب اسم مخصّص للتسجيل، وترجع للاسم المعياري في أي وقت. المعرّف واسم الملف على الأرشيف ثابتين",
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.4.0/Mihrab-Studio-Windows-Setup.exe",
-      "sha256": "507939a9f3960be23da70c0bf0c718e94acd4cb8041c155e2da2f7f97c3970c8",
-      "size": 83383977,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.4.1/Mihrab-Studio-Windows-Setup.exe",
+      "sha256": "acca4682764d8f51f7a0b54d28ffe4d325e6d6fec8d34ca2bd973e41f2101519",
+      "size": 83395323,
       "file": "Mihrab-Studio-Windows-Setup.exe"
     },
     "macos-arm64": {
-      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.4.0/Mihrab-Studio-macOS-AppleSilicon.zip",
-      "sha256": "c6ce2dd05a6acf75a7d9e387308392949695469d9eb567b2e0f64c7966c3dfc1",
-      "size": 84120864,
+      "url": "https://github.com/islamaelsheikh-wq/mihrab-studio-releases/releases/download/v0.4.1/Mihrab-Studio-macOS-AppleSilicon.zip",
+      "sha256": "8efdc0bbf7fbb4e82397b6c419eea43f67a63ca389540ba8fe131c5712bec479",
+      "size": 84133530,
       "file": "Mihrab-Studio-macOS-AppleSilicon.zip"
     }
   }
